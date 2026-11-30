@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111312" />
+    <meta
+      name="description"
+      content="《最后防线》——在尸潮来临之前，决定你的下一步。"
+    />
+    <title>最后防线 — 尸潮将至</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" id="game-shell">
+      <div class="scene" aria-hidden="true">
+        <div class="scene__grain"></div>
+        <div class="scene__moon"></div>
+        <div class="scene__mist scene__mist--one"></div>
+        <div class="scene__mist scene__mist--two"></div>
+        <svg class="scene__city" viewBox="0 0 1600 650" preserveAspectRatio="xMidYMax slice">
+          <path
+            class="city-back"
+            d="M0 354h73v-96h36v-49h14v49h37v96h43v-72h55v-89h17v-55h17v55h18v89h38v72h43V198h23v-62h13v62h26v156h56v-88h44v-49h16v49h36v88h54V176h21V96h15v80h27v178h35v-83h61v-62h23v62h24v83h56V207h32v-76h13v76h28v147h56v-98h53v-42h22v42h27v98h72v-58h34v-87h18v-51h13v51h19v87h39v58h50v-87h57v-73h19v73h49v87h48v-53h66v53h30v296H0z"
+          />
+          <path
+            class="city-front"
+            d="M0 472h60v-67h28v-47h13v47h27v67h34v-97h52v-71h18v71h36v97h39v-56h46v-63h18v63h27v56h52v-114h28v-85h14v85h26v114h55v-73h46v-44h16v44h31v73h39v-131h23v-78h15v78h30v131h55v-89h50v-52h16v52h36v89h44v-55h44v-90h14v90h30v55h52v-118h25v-71h16v71h24v118h52v-60h45v-54h14v54h30v60h64v-92h37v-65h15v65h29v92h60v178H0z"
+          />
+          <path class="city-window" d="M111 424h8v15h-8zm154-78h9v16h-9zm242 89h8v16h-8zm192-190h9v18h-9zm229 170h9v16h-9zm311-29h9v15h-9zm219 42h9v15h-9z" />
+          <path class="city-window city-window--dim" d="M362 449h8v14h-8zm423-28h8v16h-8zm294-64h9v16h-9zm207 49h8v16h-8z" />
+          <path class="ground" d="M0 570q225-43 464 2t467 0q260-44 669 4v74H0z" />
+          <g class="birds">
+            <path d="m626 160 14-9 13 9 14-9 14 9M696 128l11-7 11 7 11-7 11 7M751 166l13-8 12 8 13-8 12 8" />
+          </g>
+        </svg>
+        <div class="scene__vignette"></div>
+        <div class="scene__scanlines"></div>
+      </div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="最后防线首页">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 3 35 11.5v17L20 37 5 28.5v-17L20 3Z" />
+              <path d="M20 10v20M10 15l20 10M30 15 10 25" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong>LAST<span>LINE</span></strong>
+            <small>最后防线 · 生存协议</small>
+          </span>
+        </a>
+        <div class="topbar__status">
+          <span class="live-dot"></span>
+          <span>幸存者频道在线</span>
+          <span class="topbar__divider"></span>
+          <span class="signal">信号 <b>稳定</b></span>
+        </div>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="切换音效" aria-pressed="false">
+          <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+          </svg>
+          <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="hero" aria-labelledby="game-title">
+        <div class="hero__copy">
+          <div class="eyebrow"><span class="eyebrow__line"></span> 丧尸爆发 · 第 07 天</div>
+          <h1 id="game-title">尸潮<span>将至</span></h1>
+          <p class="hero__subtitle">黎明之前，活下去。</p>
+          <p class="hero__description">
+            城市已沦陷，救援信号中断。搜集物资、守住阵地，<br class="desktop-break" />
+            在无尽尸潮中找到活下去的理由。
+          </p>
+          <div class="hero__actions">
+            <button class="button button--primary" id="start-game" type="button">
+              <span>开始生存</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+            <button class="button button--ghost" id="open-intel" type="button">
+              <span class="button__icon" aria-hidden="true">＋</span>
+              生存档案
+            </button>
+          </div>
+          <div class="hero__hint"><span class="keycap">ENTER</span> 进入避难区</div>
+        </div>
+
+        <aside class="mission-card" aria-label="当前任务">
+          <div class="mission-card__top">
+            <span class="mission-card__label">当前任务</span>
+            <span class="mission-card__id">任务编号 <b>07-09</b></span>
+          </div>
+          <div class="mission-card__title">
+            <span class="mission-card__pin"></span>
+            <div>
+              <small>撤离行动</small>
+              <h2>破晓计划</h2>
+            </div>
+          </div>
+          <div class="mission-card__divider"></div>
+          <p>穿过旧城区，抵达北侧撤离点。不要相信任何求救信号。</p>
+          <div class="mission-card__meta">
+            <span><i class="meta-icon meta-icon--skull">✳</i> 威胁等级 <b class="danger">极高</b></span>
+            <span><i class="meta-icon">⌖</i> 距离 <b>2.4 km</b></span>
+          </div>
+          <div class="mission-card__footer">
+            <span>任务成功率</span>
+            <div class="chance"><span></span></div>
+            <b>31%</b>
+          </div>
+        </aside>
+
+        <div class="location-tag">
+          <span class="location-tag__cross">⌖</span>
+          <div><b>香港 · 中环</b><small>22°16'52.0"N &nbsp; 114°09'31.0"E</small></div>
+        </div>
+        <div class="chapter-mark" aria-hidden="true"><span>07</span><i></i><small>THE OUTBREAK</small></div>
+      </section>
+
+      <footer class="bottom-bar">
+        <div class="world-status">
+          <span class="world-status__icon">◷</span>
+          <span>当地时间 <b>05:42 AM</b></span>
+          <span class="bottom-divider"></span>
+          <span>天气 <b>浓雾</b></span>
+        </div>
+        <nav class="bottom-nav" aria-label="主菜单">
+          <button type="button" data-panel="survivors">幸存者</button>
+          <span></span>
+          <button type="button" data-panel="settings">设置</button>
+          <span></span>
+          <button type="button" data-panel="credits">制作人员</button>
+        </nav>
+        <div class="version">BUILD 0.7.09 <span>© 2025 LASTLINE</span></div>
+      </footer>
+
+      <div class="modal-backdrop" id="modal-backdrop" hidden>
+        <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <button class="dialog__close" id="close-dialog" type="button" aria-label="关闭">×</button>
+          <div class="dialog__eyebrow" id="dialog-eyebrow">生存简报 / 07-09</div>
+          <h2 id="dialog-title">准备好了吗？</h2>
+          <div class="dialog__content" id="dialog-content"></div>
+          <div class="dialog__actions" id="dialog-actions"></div>
+        </section>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
